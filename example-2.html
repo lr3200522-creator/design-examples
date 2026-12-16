@@ -562,6 +562,67 @@ html.intro-on{overflow:hidden}
   .mbar .mb-tel svg{width:20px;height:20px;fill:none;stroke:var(--cu);stroke-width:1.5;stroke-linejoin:round}
   body{padding-bottom:72px}
 }
+
+/* ===== refinement (Bauen-style): two-tone letter-spaced headings, grid lines, numbered services ===== */
+/* page grid lines */
+body::after{content:"";position:fixed;top:0;bottom:0;left:50%;width:min(1120px,100% - 2*var(--pad));transform:translateX(-50%);pointer-events:none;z-index:40;border-inline:1px solid #ffffff0b;background:linear-gradient(90deg,transparent calc(50% - .5px),#ffffff0b calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px))}
+/* headings */
+.sh,.sh.c{max-width:none;margin-inline:0;text-align:right}
+.sh.c{margin-inline:auto;text-align:center}
+.sh-k{display:none}
+.sh-t{font-weight:300;font-size:clamp(28px,2.5vw,36px);line-height:1.3;letter-spacing:.14em;color:var(--white)}
+.sh-t em{font-style:normal;color:var(--cu)}
+.sh-t::after{display:none}
+.sh-p{margin:16px 0 0;font-size:17px;max-width:520px}
+.sh.c .sh-p{margin-inline:auto}
+.collection .head{justify-content:flex-start}
+.clients .sh{width:min(1120px,100% - 2*var(--pad));margin-inline:auto}
+/* buttons: thin rectangular, letter-spaced */
+.btn,.hdr .end .cta,.kbadge{border-radius:2px}
+.btn{letter-spacing:.08em;padding:13px 30px}
+.hdr .end .cta{letter-spacing:.06em}
+/* hero: copy to the start side, price circle */
+@media (min-width:861px){
+  .hero .copy{left:auto;right:var(--pad);width:min(760px,60%);text-align:right}
+  .slides{letter-spacing:.06em}
+  .dots{right:var(--pad);left:auto;translate:none}
+}
+.pbadge{position:absolute;z-index:3;left:clamp(24px,9vw,140px);bottom:clamp(120px,17vh,170px);width:128px;height:128px;border-radius:50%;background:#121c27cc;backdrop-filter:blur(6px);border:1px solid var(--cu);display:grid;place-content:center;text-align:center;color:#fff;transition:transform .4s}
+.pbadge:hover{transform:scale(1.05)}
+.pbadge small{font-size:13px;color:var(--gray);letter-spacing:.1em}
+.pbadge b{font-weight:300;font-size:24px;color:var(--cu);margin-top:2px}
+/* values as numbered services */
+.values .rule{display:none}
+.vgrid{text-align:right;gap:0!important;counter-reset:v}
+.vgrid>div{position:relative;counter-increment:v;padding:8px 32px 84px;border-inline-start:1px solid var(--line)}
+.vgrid>div:first-child{border-inline-start:0}
+.vgrid svg{margin:0 0 22px!important;width:44px!important;height:44px!important}
+.vgrid h4{letter-spacing:.1em;font-size:19px!important}
+.vgrid p{margin:10px 0 0!important;max-width:240px}
+.vgrid>div::after{content:"0" counter(v);position:absolute;left:28px;bottom:6px;font-size:58px;font-weight:200;line-height:1;color:transparent;-webkit-text-stroke:1px #d39a5c59;letter-spacing:.04em}
+/* about */
+.about{padding:140px 0 150px}
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(40px,7vw,110px);align-items:center}
+.about-txt p{color:var(--gray);font-size:17px;line-height:1.85;margin-top:22px;max-width:470px}
+.about-txt .sh{margin-bottom:8px}
+.about-txt .cu{display:inline-block;margin-top:30px;font-weight:400;letter-spacing:.06em}
+.about-pic{position:relative;margin:0}
+.about-pic .fx{aspect-ratio:5/4}
+.about-pic img{width:100%;height:100%;object-fit:cover}
+.about-pic .ab-tab{position:absolute;bottom:-26px;left:36px;z-index:5;background:var(--bg2);border:1px solid var(--line);padding:16px 30px;font-size:13px;letter-spacing:.18em;color:#fff}
+@media (max-width:860px){
+  body::after{width:calc(100% - 2*var(--pad))}
+  .sh-t{font-size:24px;letter-spacing:.08em}
+  .pbadge{width:96px;height:96px;left:16px;bottom:auto;top:96px}
+  .pbadge b{font-size:18px}.pbadge small{font-size:11px}
+  .vgrid>div{padding:8px 18px 70px}
+  .vgrid>div:nth-child(3){border-inline-start:0}
+  .vgrid>div::after{font-size:44px;left:16px}
+  .vgrid h4{letter-spacing:.02em;font-size:18px!important}
+  .about{padding:90px 0 110px}
+  .about-grid{grid-template-columns:minmax(0,1fr)}
+  .about-pic{order:-1}
+}
 </style>
 </head>
 <body>
@@ -596,6 +657,7 @@ html.intro-on{overflow:hidden}
       </h1>
       <div class="kbadge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.2 1.6 2.7-.2.9 2.6 2.3 1.4-.6 2.7 1.1 2.4-2 1.8-.4 2.7-2.7.4-1.8 2-2.4-1.1-2.7.6-1.4-2.3-2.6-.9.2-2.7L3.5 12l1.6-2.2-.2-2.7 2.6-.9 1.4-2.3 2.7.6z"/><path d="M8.6 12.2l2.3 2.3 4.5-4.6"/></svg>כשרות בד״ץ העדה החרדית<span class="sep">·</span>משלוחים לכל הארץ</div>
     </div>
+    <a class="pbadge" href="#collection"><small>מגשים</small><b>מ־250 ₪</b></a>
     <div class="dots" role="tablist" aria-label="מעבר בין משפטי הפתיחה"></div>
   </section>
 
@@ -604,7 +666,7 @@ html.intro-on{overflow:hidden}
     <div class="head rv">
       <div class="sh">
         <div class="sh-k">הקולקציה שלנו</div>
-        <h2 class="sh-t">מגשים שעושים רושם</h2>
+        <h2 class="sh-t">מגשים <em>שעושים רושם</em></h2>
         <p class="sh-p">פירות מובחרים, שילובים מפתיעים ועיצוב עד הפרט האחרון.</p>
       </div>
     </div>
@@ -615,7 +677,7 @@ html.intro-on{overflow:hidden}
   <!-- OCCASIONS -->
   <section class="occ" id="occasions" aria-label="לכל רגע שרוצים לחגוג">
     <div class="wrap">
-      <div class="sh occ-head rv"><div class="sh-k">אירועים</div><h2 class="sh-t">לכל רגע שרוצים לחגוג</h2><p class="sh-p">יש סיבה לחגוג? יש לנו מגש בשבילה.</p></div>
+      <div class="sh occ-head rv"><div class="sh-k">אירועים</div><h2 class="sh-t">לכל רגע <em>שרוצים לחגוג</em></h2><p class="sh-p">יש סיבה לחגוג? יש לנו מגש בשבילה.</p></div>
       <div class="stage rv">
         <div class="pic fx" id="occPics"></div>
         <div class="txt">
@@ -669,26 +731,31 @@ html.intro-on{overflow:hidden}
     </div>
   </section>
 
-  <!-- STORY -->
-  <section class="story" id="story" aria-label="הסיפור שלנו">
-    <div class="wrap grid">
-      <h2 class="words rv"><span>עשר שנים</span><span>של מגשים</span><span>של שמחות</span></h2>
-      <div class="side rv">
-        <p>אנחנו מעצבים בפסגת זאב מגשי פירות, יין ושוקולד לשמחות, לחגים, לארגונים ולמוסדות. בעבודת יד, בכשרות מהודרת ובשירות אישי.</p>
+  <!-- STORY / ABOUT -->
+  <section class="about" id="story" aria-labelledby="ab-title">
+    <div class="wrap about-grid">
+      <div class="about-txt rv">
+        <div class="sh"><h2 class="sh-t" id="ab-title">הסיפור <em>שלנו</em></h2></div>
+        <p>כבר עשר שנים אנחנו מעצבים בפסגת זאב מגשי פירות, יין ושוקולד לשמחות, לחגים, לארגונים ולמוסדות.</p>
+        <p>כל מגש מעוצב ביד, בעין אומנותית ובתשומת לב לכל פרט, מפירות העונה ועד הברכה המצורפת.</p>
         <span class="cu">כשרות בד״ץ העדה החרדית</span>
       </div>
+      <figure class="about-pic rv">
+        <div class="fx"><img src="https://superb-clafoutis-43d815.netlify.app/assets/about-collage.jpeg" alt="מגשים, יין ופרלינים מבית בסר" loading="lazy"></div>
+        <figcaption class="ab-tab">פסגת זאב, ירושלים</figcaption>
+      </figure>
     </div>
   </section>
 
   <!-- CLIENTS -->
   <section class="clients" id="clients" aria-labelledby="cl-title">
-    <div class="sh rv"><div class="sh-k">לקוחות</div><h2 class="sh-t" id="cl-title">בין הלקוחות שלנו</h2><p class="sh-p">ארגונים, מוסדות וצוותים ברחבי הארץ שסומכים עלינו.</p></div>
+    <div class="sh rv"><div class="sh-k">לקוחות</div><h2 class="sh-t" id="cl-title">בין הלקוחות <em>שלנו</em></h2><p class="sh-p">ארגונים, מוסדות וצוותים ברחבי הארץ שסומכים עלינו.</p></div>
     <div class="marquee"><div class="marquee-track"><div class="logos"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/clalit.svg" alt="כללית" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/sheerit-israel.svg" alt="בד״ץ שארית ישראל" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/ateret-shlomo.svg" alt="ישיבת עטרת שלמה" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/hatzalah-white.svg" alt="איחוד הצלה" class="w" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/zaka.svg" alt="זק״א" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/leumit-white.png" alt="לאומית" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/meuhedet.png" alt="מאוחדת" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/jda-white.png" alt="הרשות לפיתוח ירושלים" class="j" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/bnei-brak.png" alt="עיריית בני ברק" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/israel-bar.png" alt="לשכת עורכי הדין בישראל" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/kol-hai.svg" alt="רדיו קול חי" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/yated-current.png" alt="יתד נאמן" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/kiryat-yearim.png" alt="מועצה מקומית קרית יערים" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/rekhasim.png" alt="מועצה מקומית רכסים" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/givat-zeev.png" alt="גבעת זאב" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/lev-leachim.png" alt="לב לאחים" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/shtilim.png" alt="שתילים" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/lev-shomea-supplied.png" alt="לב שומע" loading="lazy"></div><div class="logos" aria-hidden="true"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/clalit.svg" alt="" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/sheerit-israel.svg" alt="" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/ateret-shlomo.svg" alt="" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/hatzalah-white.svg" alt="" class="w" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/zaka.svg" alt="" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/leumit-white.png" alt="" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/meuhedet.png" alt="" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/jda-white.png" alt="" class="j" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/bnei-brak.png" alt="" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/israel-bar.png" alt="" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/kol-hai.svg" alt="" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/yated-current.png" alt="" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/kiryat-yearim.png" alt="" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/rekhasim.png" alt="" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/givat-zeev.png" alt="" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/lev-leachim.png" alt="" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/shtilim.png" alt="" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/lev-shomea-supplied.png" alt="" loading="lazy"></div></div></div>
   </section>
 
   <!-- TESTIMONIALS -->
   <section class="reviews" id="reviews" aria-labelledby="rv-title">
-    <div class="sh rv"><div class="sh-k">המלצות</div><h2 class="sh-t" id="rv-title">הרגעים שלכם, ההשראה שלנו</h2><p class="sh-p">קצת מהמילים הטובות ששלחתם לנו.</p></div>
+    <div class="sh c rv"><div class="sh-k">המלצות</div><h2 class="sh-t" id="rv-title">הרגעים שלכם, <em>ההשראה שלנו</em></h2><p class="sh-p">קצת מהמילים הטובות ששלחתם לנו.</p></div>
     <div class="rv-stage rv" aria-live="polite">
       <span class="rv-mark" aria-hidden="true">״</span>
       <blockquote class="quote on"><p>המגש היה צבעוני ומרשים, והוסיף בדיוק את השמחה שרצינו לשולחן.</p><cite>חני ל׳</cite></blockquote>
@@ -705,7 +772,7 @@ html.intro-on{overflow:hidden}
   <!-- FAQ -->
   <section class="faq" id="faq" aria-labelledby="faq-title">
     <div class="wrap">
-      <div class="sh rv"><div class="sh-k">שאלות ותשובות</div><h2 class="sh-t" id="faq-title">שאלות נפוצות</h2><p class="sh-p">כל מה שרציתם לדעת לפני שמזמינים.</p></div>
+      <div class="sh rv"><div class="sh-k">שאלות ותשובות</div><h2 class="sh-t" id="faq-title">שאלות <em>נפוצות</em></h2><p class="sh-p">כל מה שרציתם לדעת לפני שמזמינים.</p></div>
       <div class="faq-list rv">
         <details open><summary>איך מזמינים?</summary><p>בוחרים מוצר ופונים אלינו בוואטסאפ או בטלפון <span class="tel">058-7688988</span>. יחד נסגור את הפרטים, התוספות והמשלוח.</p></details>
         <details><summary>לאן מגיעים המשלוחים וכמה זה עולה?</summary><p>יש משלוחים לכל חלקי הארץ בתוספת תשלום המשתנה לפי העיר. את העלות ומועד המשלוח נתאם איתכם לפני אישור ההזמנה.</p></details>
@@ -719,7 +786,7 @@ html.intro-on{overflow:hidden}
 
   <!-- CONTACT -->
   <section class="contact" id="contact" aria-label="צרו קשר">
-    <div class="sh rv"><div class="sh-k">צרו קשר</div><h2 class="sh-t">הגיע הזמן לשמח מישהו</h2><p class="sh-p">ספרו לנו על האירוע, ונמשיך משם יחד.</p></div>
+    <div class="sh c rv"><div class="sh-k">צרו קשר</div><h2 class="sh-t">הגיע הזמן <em>לשמח מישהו</em></h2><p class="sh-p">ספרו לנו על האירוע, ונמשיך משם יחד.</p></div>
     <a class="phone rv" href="tel:0587688988">058-7688988</a>
     <a class="btn rv" href="https://wa.me/972587688988?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%9E%D7%92%D7%A9" target="_blank" rel="noopener">כתבו לנו בוואטסאפ</a>
     <div class="info">משלוחים לכל הארץ &nbsp;·&nbsp; פסגת זאב, ירושלים &nbsp;·&nbsp; א׳–ה׳ 09:00–22:00</div>
