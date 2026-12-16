@@ -525,6 +525,43 @@ html.intro-on{overflow:hidden}
   .collection .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 20px}
   .stage{max-width:520px;margin-inline:auto}
 }
+
+/* ===== heading concept: centred, breathing room, thin ornament ===== */
+.sh,.sh.c{margin-inline:auto;text-align:center;max-width:720px}
+.sh-k{color:var(--cu);font-weight:400;font-size:15px;line-height:20px;letter-spacing:.04em;margin-bottom:14px}
+.sh-t{font-weight:300;font-size:clamp(30px,2.6vw,38px);line-height:1.25;letter-spacing:0}
+.sh-t::after{content:"";display:block;width:64px;height:7px;margin:20px auto 0;background:linear-gradient(#d39a5c99,#d39a5c99) left center/24px 1px no-repeat,linear-gradient(#d39a5c99,#d39a5c99) right center/24px 1px no-repeat,radial-gradient(circle,var(--cu) 0 2.2px,transparent 2.8px) center/7px 7px no-repeat}
+.sh-p{margin:18px auto 0;font-size:17px;line-height:1.7;max-width:520px;color:var(--gray)}
+.collection .head{justify-content:center;margin-bottom:64px}
+.occ-head{margin-bottom:64px}
+.faq .sh{margin-bottom:28px}
+.clients{padding:100px 0 70px}
+.clients .sh{margin-bottom:48px}
+/* kashrut badge in the hero */
+.kbadge{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:9px 18px;border:1px solid #d39a5c80;border-radius:40px;background:#121c2799;backdrop-filter:blur(4px);color:#fff;font-size:15px;font-weight:400}
+.kbadge svg{width:20px;height:20px;fill:none;stroke:var(--cu);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.kbadge .sep{color:var(--cu)}
+/* header order button stands out */
+.hdr .end .cta{direction:rtl;padding:9px 24px;border-radius:40px;background:var(--cu);color:var(--bg);font-weight:600;transition:background .3s,transform .3s}
+.hdr .end .cta:hover{background:#e3ad72;transform:translateY(-1px)}
+/* mobile sticky order bar */
+.mbar{display:none}
+@media (max-width:860px){
+  .sh-t{font-size:28px}
+  .sh-p{font-size:16px;margin-top:14px}
+  .collection .head{margin-bottom:40px}
+  .occ-head{margin-bottom:36px}
+  .kbadge{font-size:13px;padding:8px 14px;gap:8px}
+  .hdr .end{display:flex!important}
+  .hdr .end a:not(.cta){display:none}
+  .hdr .end .cta{display:none}
+  .fab{display:none}
+  .mbar{display:flex;gap:10px;position:fixed;inset:auto 0 0;z-index:70;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#121c27f2;backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+  .mbar .mb-wa{flex:1;display:grid;place-items:center;height:48px;border-radius:40px;background:var(--cu);color:var(--bg);font-weight:600;font-size:16px}
+  .mbar .mb-tel{width:48px;height:48px;border-radius:50%;border:1px solid var(--cu);display:grid;place-items:center}
+  .mbar .mb-tel svg{width:20px;height:20px;fill:none;stroke:var(--cu);stroke-width:1.5;stroke-linejoin:round}
+  body{padding-bottom:72px}
+}
 </style>
 </head>
 <body>
@@ -543,7 +580,7 @@ html.intro-on{overflow:hidden}
   </div>
   <button class="burger" aria-label="תפריט" onclick="document.getElementById('hdr').classList.toggle('open')"></button>
   <a href="#top" aria-label="בסר עיצובים – לראש העמוד"><img class="logo" src="https://superb-clafoutis-43d815.netlify.app/assets/beser-logo-transparent.png" alt="בסר עיצובי בוטיק"></a>
-  <div class="end"><a href="#contact">צרו קשר</a><a href="tel:0587688988">058-7688988</a></div>
+  <div class="end"><a href="tel:0587688988">058-7688988</a><a class="cta" href="https://wa.me/972587688988?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%9E%D7%92%D7%A9" target="_blank" rel="noopener">להזמנה</a></div>
 </header>
 
 <main id="top">
@@ -553,10 +590,11 @@ html.intro-on{overflow:hidden}
     <div class="copy">
       <h1 class="slides" aria-live="polite">
         <span class="on">מגשי פירות בעיצוב אישי</span>
-        <span>עשר שנים של רגעים מרגשים</span>
+        <span>מעוצבים ביד, לכל שמחה</span>
         <span>אומנות של פירות, יין ושוקולד</span>
         <span>כשרות מהודרת, עד הבית</span>
       </h1>
+      <div class="kbadge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.2 1.6 2.7-.2.9 2.6 2.3 1.4-.6 2.7 1.1 2.4-2 1.8-.4 2.7-2.7.4-1.8 2-2.4-1.1-2.7.6-1.4-2.3-2.6-.9.2-2.7L3.5 12l1.6-2.2-.2-2.7 2.6-.9 1.4-2.3 2.7.6z"/><path d="M8.6 12.2l2.3 2.3 4.5-4.6"/></svg>כשרות בד״ץ העדה החרדית<span class="sep">·</span>משלוחים לכל הארץ</div>
     </div>
     <div class="dots" role="tablist" aria-label="מעבר בין משפטי הפתיחה"></div>
   </section>
@@ -565,9 +603,9 @@ html.intro-on{overflow:hidden}
   <section class="collection" id="collection" aria-label="המגשים שלנו">
     <div class="head rv">
       <div class="sh">
-        <div class="sh-k">הקולקציה</div>
-        <h2 class="sh-t">המגשים שלנו</h2>
-        <p class="sh-p">מגשי פירות מעוצבים בעבודת יד, בשילוב יין, פרלינים ופיצוחים. בשלושה גדלים, ובהתאמה אישית לכל אירוע.</p>
+        <div class="sh-k">הקולקציה שלנו</div>
+        <h2 class="sh-t">מגשים שעושים רושם</h2>
+        <p class="sh-p">פירות מובחרים, שילובים מפתיעים ועיצוב עד הפרט האחרון.</p>
       </div>
     </div>
     <div class="grid" id="railC"></div>
@@ -617,8 +655,8 @@ html.intro-on{overflow:hidden}
         </div>
         <figure class="tall fx"><img src="https://superb-clafoutis-43d815.netlify.app/assets/products/platter-large-1.jpeg" alt="מגש פירות גדול"></figure>
         <div class="chapter">
-          <div class="ct">עשר שנים</div>
-          <p>כבר עשר שנים אנחנו מעצבים בפסגת זאב מגשים לשמחות, לחגים, לארגונים ולמוסדות, בכשרות בד״ץ העדה החרדית.</p>
+          <div class="ct">השירות</div>
+          <p>מתאמים איתכם כל פרט בוואטסאפ או בטלפון, ממבחר הפירות ועד הברכה המצורפת.</p>
         </div>
         <figure class="tall fx"><img src="https://superb-clafoutis-43d815.netlify.app/assets/products/tiered-platter-1.jpeg" alt="מגש קומות"></figure>
         <div class="chapter">
@@ -636,21 +674,21 @@ html.intro-on{overflow:hidden}
     <div class="wrap grid">
       <h2 class="words rv"><span>עשר שנים</span><span>של מגשים</span><span>של שמחות</span></h2>
       <div class="side rv">
-        <p>כבר עשר שנים אנחנו מעצבים בפסגת זאב מגשי פירות, יין ושוקולד לשמחות, לחגים, לארגונים ולמוסדות. בעבודת יד, בכשרות מהודרת ובשירות אישי.</p>
+        <p>אנחנו מעצבים בפסגת זאב מגשי פירות, יין ושוקולד לשמחות, לחגים, לארגונים ולמוסדות. בעבודת יד, בכשרות מהודרת ובשירות אישי.</p>
         <span class="cu">כשרות בד״ץ העדה החרדית</span>
       </div>
     </div>
   </section>
 
   <!-- CLIENTS -->
-  <section class="clients" id="clients" aria-label="לקוחות שעובדים איתנו">
+  <section class="clients" id="clients" aria-labelledby="cl-title">
+    <div class="sh rv"><div class="sh-k">לקוחות</div><h2 class="sh-t" id="cl-title">בין הלקוחות שלנו</h2><p class="sh-p">ארגונים, מוסדות וצוותים ברחבי הארץ שסומכים עלינו.</p></div>
     <div class="marquee"><div class="marquee-track"><div class="logos"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/clalit.svg" alt="כללית" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/sheerit-israel.svg" alt="בד״ץ שארית ישראל" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/ateret-shlomo.svg" alt="ישיבת עטרת שלמה" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/hatzalah-white.svg" alt="איחוד הצלה" class="w" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/zaka.svg" alt="זק״א" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/leumit-white.png" alt="לאומית" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/meuhedet.png" alt="מאוחדת" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/jda-white.png" alt="הרשות לפיתוח ירושלים" class="j" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/bnei-brak.png" alt="עיריית בני ברק" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/israel-bar.png" alt="לשכת עורכי הדין בישראל" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/kol-hai.svg" alt="רדיו קול חי" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/yated-current.png" alt="יתד נאמן" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/kiryat-yearim.png" alt="מועצה מקומית קרית יערים" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/rekhasim.png" alt="מועצה מקומית רכסים" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/givat-zeev.png" alt="גבעת זאב" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/lev-leachim.png" alt="לב לאחים" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/shtilim.png" alt="שתילים" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/lev-shomea-supplied.png" alt="לב שומע" loading="lazy"></div><div class="logos" aria-hidden="true"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/clalit.svg" alt="" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/sheerit-israel.svg" alt="" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/ateret-shlomo.svg" alt="" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/hatzalah-white.svg" alt="" class="w" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/zaka.svg" alt="" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/leumit-white.png" alt="" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/meuhedet.png" alt="" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/jda-white.png" alt="" class="j" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/bnei-brak.png" alt="" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/israel-bar.png" alt="" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/kol-hai.svg" alt="" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/yated-current.png" alt="" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/kiryat-yearim.png" alt="" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/rekhasim.png" alt="" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/givat-zeev.png" alt="" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/lev-leachim.png" alt="" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/shtilim.png" alt="" loading="lazy"><img src="https://superb-clafoutis-43d815.netlify.app/assets/clients/lev-shomea-supplied.png" alt="" loading="lazy"></div></div></div>
   </section>
 
   <!-- TESTIMONIALS -->
   <section class="reviews" id="reviews" aria-labelledby="rv-title">
-    <div class="script sig" aria-hidden="true">Thank you</div>
-    <div class="sh c rv"><div class="sh-k">המלצות</div><h2 class="sh-t" id="rv-title">הרגעים שלכם, ההשראה שלנו</h2><p class="sh-p">קצת מהמילים הטובות ששלחתם לנו.</p></div>
+    <div class="sh rv"><div class="sh-k">המלצות</div><h2 class="sh-t" id="rv-title">הרגעים שלכם, ההשראה שלנו</h2><p class="sh-p">קצת מהמילים הטובות ששלחתם לנו.</p></div>
     <div class="rv-stage rv" aria-live="polite">
       <span class="rv-mark" aria-hidden="true">״</span>
       <blockquote class="quote on"><p>המגש היה צבעוני ומרשים, והוסיף בדיוק את השמחה שרצינו לשולחן.</p><cite>חני ל׳</cite></blockquote>
@@ -681,7 +719,7 @@ html.intro-on{overflow:hidden}
 
   <!-- CONTACT -->
   <section class="contact" id="contact" aria-label="צרו קשר">
-    <div class="sh c rv"><div class="sh-k">צרו קשר</div><h2 class="sh-t">הגיע הזמן לשמח מישהו</h2><p class="sh-p">ספרו לנו על האירוע, ונמשיך משם יחד.</p></div>
+    <div class="sh rv"><div class="sh-k">צרו קשר</div><h2 class="sh-t">הגיע הזמן לשמח מישהו</h2><p class="sh-p">ספרו לנו על האירוע, ונמשיך משם יחד.</p></div>
     <a class="phone rv" href="tel:0587688988">058-7688988</a>
     <a class="btn rv" href="https://wa.me/972587688988?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%9E%D7%92%D7%A9" target="_blank" rel="noopener">כתבו לנו בוואטסאפ</a>
     <div class="info">משלוחים לכל הארץ &nbsp;·&nbsp; פסגת זאב, ירושלים &nbsp;·&nbsp; א׳–ה׳ 09:00–22:00</div>
@@ -708,6 +746,7 @@ html.intro-on{overflow:hidden}
     <a class="qwa" id="qvWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2z" stroke-linejoin="round"/><path d="M8.6 8.2c.3 2.9 2.4 5.4 5.4 6.6l1.3-1.3 2 1-.4 1.6c-4.4.2-8.7-3.9-8.9-8.6l1.6-.4 1 2z" stroke-linejoin="round"/></svg>להזמנה בוואטסאפ</a>
   </div>
 </div>
+<div class="mbar" aria-label="הזמנה מהירה"><a class="mb-wa" href="https://wa.me/972587688988?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F%20%D7%9E%D7%92%D7%A9" target="_blank" rel="noopener">להזמנה בוואטסאפ</a><a class="mb-tel" href="tel:0587688988" aria-label="התקשרו 058-7688988"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 3.5l2 4.3c.2.4.1.9-.2 1.2l-1.5 1.5a12.3 12.3 0 0 0 5 5l1.5-1.5c.3-.3.8-.4 1.2-.2l4.3 2c.5.2.7.7.6 1.2l-.5 2.4c-.1.5-.6.9-1.1.9C11.2 20.3 3.7 12.8 3.6 4.5c0-.5.4-1 .9-1.1l2.4-.5c.5-.1 1 .1 1.3.6z"/></svg></a></div>
 <div class="fab" aria-label="יצירת קשר מהירה"><a class="wa" href="https://wa.me/972587688988" target="_blank" rel="noopener" aria-label="וואטסאפ"><svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.94.95-3.48-.22-.36a9.37 9.37 0 0 1-1.44-5.01c0-5.19 4.23-9.41 9.43-9.41 2.52 0 4.88.98 6.66 2.76a9.35 9.35 0 0 1 2.76 6.66c0 5.19-4.23 9.41-9.42 9.41zm8.02-17.43A11.27 11.27 0 0 0 12.05.75C5.8.75.71 5.84.71 12.09c0 2 .52 3.95 1.52 5.67L.62 23.25l5.63-1.48a11.3 11.3 0 0 0 5.8 1.48h.01c6.25 0 11.34-5.09 11.34-11.34 0-3.03-1.18-5.88-3.33-8.02z"/></svg></a><a class="wa" href="tel:0587688988" aria-label="התקשרו 058-7688988"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 3.5l2 4.3c.2.4.1.9-.2 1.2l-1.5 1.5a12.3 12.3 0 0 0 5 5l1.5-1.5c.3-.3.8-.4 1.2-.2l4.3 2c.5.2.7.7.6 1.2l-.5 2.4c-.1.5-.6.9-1.1.9C11.2 20.3 3.7 12.8 3.6 4.5c0-.5.4-1 .9-1.1l2.4-.5c.5-.1 1 .1 1.3.6z"/></svg></a></div>
 
 <script>
