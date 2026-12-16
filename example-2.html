@@ -133,6 +133,7 @@ section{position:relative}
 .collection .card .meta .price{display:flex;align-items:baseline;gap:5px;margin-top:8px;font-weight:400;color:var(--cu)}
 .collection .card .meta .price span{font-size:inherit}
 .collection .card .meta .price small{font-size:.62em;font-weight:300;margin:0;opacity:.9}
+.collection .card .meta .price small.nis{font-size:.85em;font-weight:400;opacity:1}
 .collection .card .meta .price .range{font-size:inherit;letter-spacing:.02em}
 .card .zoom{flex:none}
 .card .zoom{width:44px;height:44px;border-radius:50%;border:1px solid var(--cu);display:grid;place-items:center;transition:background .3s,transform .3s}
@@ -267,7 +268,6 @@ body.qv-lock{overflow:hidden}
 .quote.on{opacity:1;transform:none;pointer-events:auto}
 .quote p{font-weight:200;font-size:clamp(24px,2.5vw,34px);line-height:1.5;color:#fff}
 .quote cite{display:block;margin-top:24px;font-style:normal;color:var(--cu);font-weight:400;font-size:16px;letter-spacing:.04em}
-.quote cite::before{content:"";display:inline-block;width:40px;height:1px;background:var(--cu);vertical-align:middle;margin-inline-end:14px;opacity:.7}
 .rv-nav{position:relative;display:flex;justify-content:center;align-items:center;gap:26px;margin-top:20px}
 .rv-nav .arr{width:44px;height:44px;border-radius:50%;border:1px solid var(--cu-soft);display:grid;place-items:center;transition:background .3s,border-color .3s}
 .rv-nav .arr svg{width:18px;height:18px;stroke:var(--cu);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -756,7 +756,7 @@ const prods=[ // [image, name, subtitle, price, priceMax] – from the live cata
  ['products/cup-display-1.jpeg','מעמד כוסיות פירות','60 ס״מ או 1.20 מטר',800,1600],
  ['products/mini-bar-1.jpeg','מיני בר','עמדת פירות לאירוע',1500,3500],
  ['products/table-display-1.jpeg','פריסה ומרכזי שולחן','מחיר לפריסה באורך 1.20 מטר',1200]];
-const priceHtml=(p,m)=>p==null?'<small class="ask">לפי תקציב</small>':`<span dir="ltr" class="${m?'range':''}">${m?p+'–'+m:p}</span><small>ש״ח</small>`;
+const priceHtml=(p,m)=>p==null?'<small class="ask">לפי תקציב</small>':`<span dir="ltr" class="${m?'range':''}">${m?p+'–'+m:p}</span><small class="nis">₪</small>`;
 const gridC=document.getElementById('railC'),moreC=document.getElementById('moreC');
 gridC.innerHTML=prods.map(([img,n,s,p,m],i)=>`<article class="card"><div class="pic" data-view="${i}"><img src="${IMG+img}" alt="${n}" loading="lazy"></div><div class="meta"><div><h3>${n}</h3><div class="price">${priceHtml(p,m)}</div></div><button class="zoom" type="button" data-view="${i}" aria-label="לצפייה ב${n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div></article>`).join('');
 let shownC=9;const showC=()=>{[...gridC.children].forEach((c,i)=>c.hidden=i>=shownC);moreC.hidden=shownC>=prods.length};
