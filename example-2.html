@@ -6,7 +6,7 @@
 <title>בסר עיצובים · מגשי פירות בעיצוב אישי</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@200;300;400;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@200;300;400;600&family=Karantina:wght@300;400;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <style>
 /* בסר – עיצוב 11 · בהשראת efratlibfroind.co.il
    פונטים זמניים: Assistant (להחליף לפונט דק של AAA / FB) + Mrs Saint Delafield לחתימה */
@@ -525,6 +525,32 @@ html.intro-on{overflow:hidden}
 @media (min-width:600px) and (max-width:860px){
   .collection .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 20px}
   .stage{max-width:520px;margin-inline:auto}
+}
+
+/* ===== Display headings (inspired by zamerethair.co.il): condensed, tall, two-tone ===== */
+:root{--display:Karantina,Assistant,system-ui,sans-serif}
+.sh-k{display:none}
+.sh-t{font-family:var(--display);font-weight:400;font-size:clamp(50px,5.2vw,76px);line-height:.94;letter-spacing:.005em;color:var(--white)}
+.sh-t span{color:var(--cu);font-weight:300}
+.sh-p{margin-top:26px;font-size:17px;line-height:1.75;color:var(--gray)}
+.occ-head{margin-bottom:60px}
+/* hero statement */
+.slides{font-family:var(--display);font-weight:400;font-size:clamp(46px,5.6vw,82px);line-height:1;height:1.05em;letter-spacing:.01em}
+.hero .sig{margin-top:-.30em}
+/* story: tall condensed words, middle line in copper */
+.story .words{font-family:var(--display);font-weight:300;font-size:clamp(72px,8.4vw,124px);line-height:.92}
+.story .words span:nth-child(2){color:var(--cu)}
+/* inspiration: spaced condensed title (like SINCE 1985) */
+.insp .title .t1{font-family:var(--display);font-weight:300;font-size:clamp(90px,9vw,140px);letter-spacing:.3em;line-height:.9;color:var(--cu)}
+.insp .title .t2{font-family:var(--display);font-weight:300;font-size:clamp(36px,3.4vw,48px);letter-spacing:.34em}
+@media (max-width:860px){
+  .sh-t{font-size:48px}
+  .sh-p{font-size:16px;margin-top:18px}
+  .occ-head{margin-bottom:34px}
+  .slides{font-size:46px}
+  .story .words{font-size:clamp(60px,17vw,92px)}
+  .insp .title .t1{font-size:80px;letter-spacing:.22em}
+  .insp .title .t2{font-size:30px;letter-spacing:.24em}
 }
 </style>
 </head>
