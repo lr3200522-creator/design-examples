@@ -60,10 +60,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes bob{50%{transform:translateY(6px)}}
 
 /* floating whatsapp */
-.wa{position:fixed;left:24px;bottom:24px;z-index:60;width:58px;height:58px;border-radius:50%;border:1px solid var(--cu);display:grid;place-items:center;background:#121c27cc;backdrop-filter:blur(6px);transition:transform .25s,background .25s}
+.fab{position:fixed;left:24px;bottom:24px;z-index:60;display:grid;gap:12px}
+.wa{position:relative;width:58px;height:58px;border-radius:50%;border:1px solid var(--cu);display:grid;place-items:center;background:#121c27cc;backdrop-filter:blur(6px);transition:transform .25s,background .25s}
 .wa:hover{transform:scale(1.06);background:var(--cu)}
 .wa:hover svg{stroke:var(--bg)}
-.wa svg{width:26px;stroke:var(--cu);fill:none;stroke-width:1.4}
+.wa svg{width:24px;height:24px;stroke:var(--cu);fill:none;stroke-width:1.5;stroke-linejoin:round}
+.wa svg.fill{fill:var(--cu);stroke:none}
+.wa:hover svg.fill{fill:var(--bg)}
 
 /* ---------- section heads ---------- */
 section{position:relative}
@@ -122,6 +125,40 @@ section{position:relative}
 .price small{font-size:14px;font-weight:400;margin-inline-start:4px}
 .card .order{display:inline-block;margin-top:14px;color:var(--cu);font-weight:400;font-size:15px;border-bottom:1px solid transparent;transition:border-color .3s}
 .card .order:hover{border-color:var(--cu)}
+
+
+/* ---------- product quick-view ---------- */
+.card .zoom{position:absolute;top:24px;left:24px;z-index:5;width:46px;height:46px;border-radius:50%;border:1px solid var(--cu);background:#121c27b3;backdrop-filter:blur(4px);display:grid;place-items:center;transition:background .3s,transform .3s}
+.card .zoom svg{width:20px;height:20px;fill:none;stroke:var(--cu);stroke-width:1.5;stroke-linecap:round}
+.card .zoom:hover,.card .zoom:focus-visible{background:var(--cu);transform:scale(1.06)}
+.card .zoom:hover svg,.card .zoom:focus-visible svg{stroke:var(--bg)}
+.collection .card .pic{cursor:zoom-in}
+.qv{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:#0b121acc;backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.qv.open{opacity:1;visibility:visible}
+.qv .box{position:relative;width:min(440px,100%);max-height:calc(100svh - 40px);overflow:auto;background:#fff;color:#14202C;border-radius:24px;padding:14px 14px 24px;transform:translateY(18px) scale(.98);transition:transform .45s cubic-bezier(.2,.7,.2,1);box-shadow:0 30px 80px #0008}
+.qv.open .box{transform:none}
+.qv .main{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#f3efe8}
+.qv .main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.qv .main img.on{opacity:1}
+.qv .x{position:absolute;top:12px;left:12px;z-index:2;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 14px #0003;transition:transform .25s}
+.qv .x:hover{transform:rotate(90deg)}
+.qv .x svg{width:18px;height:18px;stroke:#14202C;stroke-width:1.8;fill:none}
+.qv .nav{position:absolute;top:50%;translate:0 -50%;z-index:2;width:38px;height:38px;border-radius:50%;background:#ffffffd9;display:grid;place-items:center}
+.qv .nav svg{width:18px;height:18px;stroke:#14202C;stroke-width:1.8;fill:none}
+.qv .nav.prev{right:10px}.qv .nav.next{left:10px}
+.qv .nav[hidden]{display:none}
+.qv .thumbs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:16px}
+.qv .thumbs button{width:58px;height:48px;border-radius:8px;overflow:hidden;padding:3px;border:1.5px solid transparent;background:#f3efe8;transition:border-color .25s}
+.qv .thumbs button img{width:100%;height:100%;object-fit:cover;border-radius:5px}
+.qv .thumbs button.on{border-color:var(--cu)}
+.qv .thumbs[hidden]{display:none}
+.qv h3{text-align:center;font-weight:600;font-size:28px;line-height:1.25;margin-top:20px}
+.qv .qsub{text-align:center;color:#5E6770;font-size:16px;margin-top:4px}
+.qv .qprice{text-align:center;font-weight:600;font-size:20px;margin-top:10px}
+.qv .qwa{display:flex;align-items:center;justify-content:center;gap:10px;margin:22px 10px 0;padding:15px;border:1.5px solid #1E8E5A;border-radius:40px;color:#1E8E5A;font-weight:400;font-size:17px;transition:background .3s,color .3s}
+.qv .qwa svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6}
+.qv .qwa:hover{background:#1E8E5A;color:#fff}
+body.qv-lock{overflow:hidden}
 
 /* ---------- occasions ---------- */
 .occ{padding:110px 0 90px}
@@ -272,7 +309,7 @@ footer .base span:last-child{text-align:left}
   .hero .copy{inset:auto 0 140px}
   .slides{font-size:52px;line-height:60px;height:60px}
   .dots{right:50%;bottom:41px;gap:9px}
-  .wa{left:41px;bottom:41px}
+  .fab{left:41px;bottom:41px}
   /* collection */
   .collection{padding:60px 0 110px}
   .collection .head{padding-inline:0;max-width:1040px;margin-bottom:42px}
@@ -605,7 +642,21 @@ html.intro-on{overflow:hidden}
   <div class="base"><span>כשרות בד״ץ העדה החרדית</span><span>© 2026 בסר עיצובי בוטיק</span><span>פסגת זאב, ירושלים · <span class="tel">058-7688988</span></span></div>
 </footer>
 
-<a class="wa" href="https://wa.me/972587688988" target="_blank" rel="noopener" aria-label="וואטסאפ"><svg viewBox="0 0 24 24"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2z" stroke-linejoin="round"/></svg></a>
+<div class="qv" id="qv" role="dialog" aria-modal="true" aria-labelledby="qvTitle" hidden>
+  <div class="box">
+    <div class="main" id="qvMain">
+      <button class="x" id="qvClose" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="nav prev" id="qvPrev" type="button" aria-label="התמונה הקודמת"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button class="nav next" id="qvNext" type="button" aria-label="התמונה הבאה"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+    </div>
+    <div class="thumbs" id="qvThumbs"></div>
+    <h3 id="qvTitle"></h3>
+    <div class="qsub" id="qvSub"></div>
+    <div class="qprice" id="qvPrice"></div>
+    <a class="qwa" id="qvWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.2 21.8l4.9-1.3A9.8 9.8 0 1 0 12 2.2z" stroke-linejoin="round"/><path d="M8.6 8.2c.3 2.9 2.4 5.4 5.4 6.6l1.3-1.3 2 1-.4 1.6c-4.4.2-8.7-3.9-8.9-8.6l1.6-.4 1 2z" stroke-linejoin="round"/></svg>להזמנה בוואטסאפ</a>
+  </div>
+</div>
+<div class="fab" aria-label="יצירת קשר מהירה"><a class="wa" href="https://wa.me/972587688988" target="_blank" rel="noopener" aria-label="וואטסאפ"><svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.94.95-3.48-.22-.36a9.37 9.37 0 0 1-1.44-5.01c0-5.19 4.23-9.41 9.43-9.41 2.52 0 4.88.98 6.66 2.76a9.35 9.35 0 0 1 2.76 6.66c0 5.19-4.23 9.41-9.42 9.41zm8.02-17.43A11.27 11.27 0 0 0 12.05.75C5.8.75.71 5.84.71 12.09c0 2 .52 3.95 1.52 5.67L.62 23.25l5.63-1.48a11.3 11.3 0 0 0 5.8 1.48h.01c6.25 0 11.34-5.09 11.34-11.34 0-3.03-1.18-5.88-3.33-8.02z"/></svg></a><a class="wa" href="tel:0587688988" aria-label="התקשרו 058-7688988"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 3.5l2 4.3c.2.4.1.9-.2 1.2l-1.5 1.5a12.3 12.3 0 0 0 5 5l1.5-1.5c.3-.3.8-.4 1.2-.2l4.3 2c.5.2.7.7.6 1.2l-.5 2.4c-.1.5-.6.9-1.1.9C11.2 20.3 3.7 12.8 3.6 4.5c0-.5.4-1 .9-1.1l2.4-.5c.5-.1 1 .1 1.3.6z"/></svg></a></div>
 
 <script>
 (()=>{const el=document.getElementById('intro');if(!el)return;
@@ -656,9 +707,35 @@ const prods=[ // [image, name, subtitle, price, priceMax] – from the live cata
  ['products/table-display-1.jpeg','פריסה ומרכזי שולחן','מחיר לפריסה באורך 1.20 מטר',1200]];
 const priceHtml=(p,m)=>p==null?'<small class="ask">לפי תקציב</small>':`<span dir="ltr" class="${m?'range':''}">${m?p+'–'+m:p}</span><small>ש״ח</small>`;
 const gridC=document.getElementById('railC'),moreC=document.getElementById('moreC');
-gridC.innerHTML=prods.map(([img,n,s,p,m])=>`<article class="card"><div class="pic"><img src="${IMG+img}" alt="${n}" loading="lazy"></div><div class="meta"><div><h3>${n}</h3><div class="sub">${s}</div><a class="order" href="${wa('היי, אשמח להזמין '+n)}" target="_blank" rel="noopener">להזמנה בוואטסאפ</a></div><div class="price">${priceHtml(p,m)}</div></div></article>`).join('');
+gridC.innerHTML=prods.map(([img,n,s,p,m],i)=>`<article class="card"><div class="pic" data-view="${i}"><img src="${IMG+img}" alt="${n}" loading="lazy"><button class="zoom" type="button" data-view="${i}" aria-label="לצפייה ב${n}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.4-4.4M11 8.2v5.6M8.2 11h5.6"/></svg></button></div><div class="meta"><div><h3>${n}</h3><div class="sub">${s}</div></div><div class="price">${priceHtml(p,m)}</div></div></article>`).join('');
 let shownC=9;const showC=()=>{[...gridC.children].forEach((c,i)=>c.hidden=i>=shownC);moreC.hidden=shownC>=prods.length};
 moreC.addEventListener('click',()=>{const first=gridC.children[shownC];shownC+=9;showC();first&&first.querySelector('img').focus?.()});showC();
+
+/* product quick-view */
+const GAL={'platter-small':['2','1'],'platter-medium':['2','1'],'platter-large':['1','2'],'fruit-chocolate':['1','2','3'],'fish-challah':['1','2','3','4','5'],'tiered-platter':['1','2','3','4','5','6','7','8','9','10'],'oval-platter':['1','2'],'combined-platter':['1','2','3','4-user-edited','5','6','7','8','9'],'fruit-nuts':['1','2','3'],'smoothies':['1'],'fruit-cups':['1-user-edited'],'cup-display':['1','2'],'special-vessels':['1','2','3','4','5-user-edited','6','7'],'fruit-wine':['1','2','3','4','5','6'],'portrait-logo':['1','2','3','4'],'mini-bar':['1','2','3','4','5','6','7'],'table-display':['1','2']};
+function gallery(img){const f=img.replace('products/','');const k=f.replace(/-\d+(-user-edited)?\.jpe?g$/,'');const list=(GAL[k]||[]).map(x=>'products/'+k+'-'+x+'.jpeg');return [img,...list.filter(x=>x!==img)]}
+const qv=document.getElementById('qv'),qvMain=document.getElementById('qvMain'),qvThumbs=document.getElementById('qvThumbs');
+let qvImgs=[],qvI=0,qvLast=null;
+const priceTxt=(p,m)=>p==null?'לפי תקציב':`<span dir="ltr">${m?p+'–'+m:p}</span> ₪`;
+function qvShow(i){qvI=(i+qvImgs.length)%qvImgs.length;[...qvMain.querySelectorAll('img')].forEach((im,k)=>im.classList.toggle('on',k===qvI));[...qvThumbs.children].forEach((b,k)=>{b.classList.toggle('on',k===qvI);b.setAttribute('aria-current',k===qvI)})}
+function qvOpen(n){const [img,name,sub,p,m]=prods[n];qvLast=document.activeElement;qvImgs=gallery(img);
+ qvMain.querySelectorAll('img').forEach(x=>x.remove());
+ const xb=document.getElementById('qvClose');qvImgs.forEach((src,k)=>{const im=new Image();im.src=IMG+src;im.alt=name+(qvImgs.length>1?' – תמונה '+(k+1):'');qvMain.insertBefore(im,xb)});
+ qvThumbs.innerHTML=qvImgs.map((src,k)=>`<button type="button" aria-label="תמונה ${k+1}"><img src="${IMG+src}" alt="" loading="lazy"></button>`).join('');
+ qvThumbs.hidden=qvImgs.length<2;document.getElementById('qvPrev').hidden=document.getElementById('qvNext').hidden=qvImgs.length<2;
+ document.getElementById('qvTitle').textContent=name;document.getElementById('qvSub').textContent=sub;document.getElementById('qvPrice').innerHTML=priceTxt(p,m);
+ document.getElementById('qvWa').href=wa('היי, אשמח להזמין '+name);
+ qv.hidden=false;requestAnimationFrame(()=>qv.classList.add('open'));document.body.classList.add('qv-lock');qvShow(0);document.getElementById('qvClose').focus()}
+function qvClose(){qv.classList.remove('open');document.body.classList.remove('qv-lock');setTimeout(()=>{qv.hidden=true},350);qvLast&&qvLast.focus()}
+gridC.addEventListener('click',e=>{const t=e.target.closest('[data-view]');if(t)qvOpen(+t.dataset.view)});
+gridC.addEventListener('keydown',e=>{const t=e.target.closest('.pic[data-view]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();qvOpen(+t.dataset.view)}});
+qvThumbs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)qvShow([...qvThumbs.children].indexOf(b))});
+document.getElementById('qvClose').onclick=qvClose;
+document.getElementById('qvPrev').onclick=()=>qvShow(qvI-1);document.getElementById('qvNext').onclick=()=>qvShow(qvI+1);
+qv.addEventListener('click',e=>{if(e.target===qv)qvClose()});
+addEventListener('keydown',e=>{if(qv.hidden)return;if(e.key==='Escape')qvClose();else if(e.key==='ArrowLeft')qvShow(qvI+1);else if(e.key==='ArrowRight')qvShow(qvI-1);
+ else if(e.key==='Tab'){const f=[...qv.querySelectorAll('button:not([hidden]),a')].filter(x=>x.offsetParent);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+let tx=0;qvMain.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});qvMain.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)qvShow(qvI+(d>0?1:-1))});
 
 /* occasions */
 const occ=[
