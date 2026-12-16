@@ -128,7 +128,9 @@ section{position:relative}
 
 
 /* ---------- product quick-view ---------- */
-.card .pcol{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.collection .card .meta{align-items:center}
+.collection .card .meta .price{margin-top:10px}
+.card .zoom{flex:none}
 .card .zoom{width:44px;height:44px;border-radius:50%;border:1px solid var(--cu);display:grid;place-items:center;transition:background .3s,transform .3s}
 .card .zoom svg{width:20px;height:20px;fill:none;stroke:var(--cu);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
 .card .zoom:hover,.card .zoom:focus-visible{background:var(--cu)}
@@ -708,7 +710,7 @@ const prods=[ // [image, name, subtitle, price, priceMax] – from the live cata
  ['products/table-display-1.jpeg','פריסה ומרכזי שולחן','מחיר לפריסה באורך 1.20 מטר',1200]];
 const priceHtml=(p,m)=>p==null?'<small class="ask">לפי תקציב</small>':`<span dir="ltr" class="${m?'range':''}">${m?p+'–'+m:p}</span><small>ש״ח</small>`;
 const gridC=document.getElementById('railC'),moreC=document.getElementById('moreC');
-gridC.innerHTML=prods.map(([img,n,s,p,m],i)=>`<article class="card"><div class="pic" data-view="${i}"><img src="${IMG+img}" alt="${n}" loading="lazy"></div><div class="meta"><div><h3>${n}</h3><div class="sub">${s}</div></div><div class="pcol"><div class="price">${priceHtml(p,m)}</div><button class="zoom" type="button" data-view="${i}" aria-label="לצפייה ב${n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div></div></article>`).join('');
+gridC.innerHTML=prods.map(([img,n,s,p,m],i)=>`<article class="card"><div class="pic" data-view="${i}"><img src="${IMG+img}" alt="${n}" loading="lazy"></div><div class="meta"><div><h3>${n}</h3><div class="price">${priceHtml(p,m)}</div></div><button class="zoom" type="button" data-view="${i}" aria-label="לצפייה ב${n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div></article>`).join('');
 let shownC=9;const showC=()=>{[...gridC.children].forEach((c,i)=>c.hidden=i>=shownC);moreC.hidden=shownC>=prods.length};
 moreC.addEventListener('click',()=>{const first=gridC.children[shownC];shownC+=9;showC();first&&first.querySelector('img').focus?.()});showC();
 
